@@ -25,6 +25,7 @@ pub struct Tetris {
     scale: u16,
     score: i32,
     exit: bool,
+    game_over: bool,
     rng: ThreadRng,
 }
 
@@ -41,6 +42,7 @@ impl Tetris {
             scale,
             score: 0,
             exit: false,
+            game_over: false,
             rng: rand::rng(),
         }
     }
@@ -53,12 +55,18 @@ impl Tetris {
             if event::poll(Duration::from_millis(20))? {
                 self.handle_events()?;
             }
-            if last_update.elapsed()
-                >= Duration::from_millis(cmp::max(800 - 20 * self.score, 200) as u64)
+
+            let elapsed = last_update.elapsed();
+            if !self.game_over
+                && elapsed >= Duration::from_millis(cmp::max(800 - 20 * self.score, 200) as u64)
             {
                 let _ = self.board.down();
                 self.update_board();
                 last_update = Instant::now();
+            }
+            // wait 1 second so users can see their score
+            else if self.game_over && elapsed >= Duration::from_secs(1) {
+                self.exit();
             }
         }
 
@@ -75,7 +83,7 @@ impl Tetris {
             Color::Cyan,
         ];
 
-        if self
+        self.game_over = self
             .board
             .try_down()
             .or_else(|_| {
@@ -85,10 +93,7 @@ impl Tetris {
                     *COLORS.choose(&mut self.rng).unwrap(),
                 )
             })
-            .is_err()
-        {
-            self.exit()
-        }
+            .is_err();
     }
 
     fn draw(&self, frame: &mut Frame) {
