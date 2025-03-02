@@ -1,5 +1,5 @@
 use crate::block::Block;
-use anyhow::{anyhow, bail, Result};
+use anyhow::{Result, anyhow, bail};
 use std::collections::VecDeque;
 
 #[derive(Debug)]
@@ -274,18 +274,24 @@ mod tests {
         };
 
         assert!(board.check_block(&Block::new(Block::I)).is_err());
-        assert!(board
-            .check_block(&Block::new(Block::I).rotate_about((0, 0)))
-            .is_ok());
-        assert!(board
-            .check_block(&Block::new(Block::I).rotate_about((0, 0)).down())
-            .is_err());
+        assert!(
+            board
+                .check_block(&Block::new(Block::I).rotate_about((0, 0)))
+                .is_ok()
+        );
+        assert!(
+            board
+                .check_block(&Block::new(Block::I).rotate_about((0, 0)).down())
+                .is_err()
+        );
 
         assert!(board.check_block(&Block::new(Block::O)).is_ok());
         assert!(board.check_block(&Block::new(Block::O).down()).is_err());
-        assert!(board
-            .check_block(&Block::new(Block::O).right().right())
-            .is_err());
+        assert!(
+            board
+                .check_block(&Block::new(Block::O).right().right())
+                .is_err()
+        );
     }
 
     #[test]
@@ -343,9 +349,11 @@ mod tests {
         );
 
         let mut board = gen_board();
-        assert!(board
-            .set_block(Block::new(Block::I).translate(2, 0), 2)
-            .is_err());
+        assert!(
+            board
+                .set_block(Block::new(Block::I).translate(2, 0), 2)
+                .is_err()
+        );
         assert_eq!(
             board.board,
             board! {
@@ -405,9 +413,11 @@ mod tests {
             }
             .board
         );
-        assert!(board
-            .update_block(|b| b.translate(0, -1).rotate_about((0, 0)))
-            .is_ok());
+        assert!(
+            board
+                .update_block(|b| b.translate(0, -1).rotate_about((0, 0)))
+                .is_ok()
+        );
         assert_eq!(
             board.board,
             board! {

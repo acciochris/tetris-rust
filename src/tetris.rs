@@ -7,16 +7,16 @@ use rand::prelude::*;
 
 use crossterm::event::{self, Event, KeyCode, KeyEventKind};
 use ratatui::{
+    DefaultTerminal, Frame,
     buffer::Buffer,
     layout::Rect,
     style::{Color, Stylize},
-    symbols::{border, Marker},
+    symbols::{Marker, border},
     text::Line,
     widgets::{
-        canvas::{self, Canvas, Context},
         Block, Widget,
+        canvas::{self, Canvas, Context},
     },
-    DefaultTerminal, Frame,
 };
 
 #[derive(Debug)]
