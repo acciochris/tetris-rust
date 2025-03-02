@@ -89,7 +89,7 @@ impl Tetris {
             .or_else(|_| {
                 self.score += self.board.clear_filled_rows() as i32;
                 self.board.spawn(
-                    TBlock::new(*TBlock::SHAPES.choose(&mut self.rng).unwrap()),
+                    TBlock::new(TBlock::SHAPES.choose(&mut self.rng).unwrap()),
                     *COLORS.choose(&mut self.rng).unwrap(),
                 )
             })

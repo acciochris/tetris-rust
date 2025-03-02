@@ -170,9 +170,11 @@ impl<T: Clone> Board<T> {
         })
     }
 
+    // allowing lint b/c drop() from the Drop trait is never called directly
+    #[allow(clippy::should_implement_trait)]
     pub fn drop(&mut self) {
         // FIXME: use binary search to optimize this
-        while let Ok(_) = self.down() {}
+        while self.down().is_ok() {}
     }
 
     pub fn try_down(&mut self) -> Result<()> {
