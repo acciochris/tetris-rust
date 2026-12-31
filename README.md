@@ -1,6 +1,6 @@
 # The Tetris game implemented in Rust!
 
-[![asciicast](https://asciinema.org/a/703611.svg)](https://asciinema.org/a/703611)
+[video demo](https://asciinema.org/a/703611)
 
 ## Install
 
